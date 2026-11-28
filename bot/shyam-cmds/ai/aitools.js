@@ -2,6 +2,7 @@
 
 const { casperGet, dlBuffer } = require('../../lib/keithapi');
 const { getBotName }          = require('../../lib/botname');
+const free                    = require('../../lib/freeapis');
 
 // ── TTS (Casper — 9 OpenAI-quality voices) ───────────────────────────────────
 const VOICES = [
@@ -47,11 +48,18 @@ const ttsCmd = {
         const voice = VOICES[voiceIndex];
         try {
             await sock.sendMessage(chatId, { react: { text: '🔊', key: msg.key } });
-            const data = await casperGet('/api/tools/tts', { text, voice: voice.id });
-            if (!data.success || !data.audioUrl) throw new Error(data.message || 'TTS failed');
-
-            const buf = await dlBuffer(data.audioUrl);
-            const caption = `╔═|〔  🔊 TTS 〕\n║\n║ ▸ *Voice* : ${voice.label}\n║ ▸ *Text*  : ${text.substring(0, 80)}${text.length > 80 ? '...' : ''}\n║\n╚═|〔 ${name} 〕`;
+            let buf, voiceLabel = voice.label;
+            try {
+                const data = await casperGet('/api/tools/tts', { text, voice: voice.id });
+                if (!data.success || !data.audioUrl) throw new Error(data.message || 'TTS failed');
+                buf = await dlBuffer(data.audioUrl);
+            } catch {
+                // AI voices ka server band ho to Google voice (max 200 characters)
+                const lang = /[\u0900-\u097f]/.test(text) ? 'hi' : 'en';
+                buf = await dlBuffer(free.ttsUrl(text, lang));
+                voiceLabel = 'Google (' + lang + ')';
+            }
+            const caption = `╔═|〔  🔊 TTS 〕\n║\n║ ▸ *Voice* : ${voiceLabel}\n║ ▸ *Text*  : ${text.substring(0, 80)}${text.length > 80 ? '...' : ''}\n║\n╚═|〔 ${name} 〕`;
             await sock.sendMessage(chatId, { audio: buf, mimetype: 'audio/mpeg', ptt: false, caption }, { quoted: msg });
         } catch (e) {
             await sock.sendMessage(chatId, {

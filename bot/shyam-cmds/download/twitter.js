@@ -4,6 +4,7 @@ const {
   extractUrl,
   dlBuffer
 } = require("../../lib/keithapi");
+const free = require("../../lib/freeapis");
 const {
   getBotName
 } = require("../../lib/botname");
@@ -42,16 +43,22 @@ module.exports = {
         _0x33518a = _0x19b0fa.downloadUrl.replace(/'\)$/, "");
         _0x3db0b7 = _0x19b0fa.quality || "HD";
       } catch {
-        const _0x1c5102 = await keithGet("/download/twitter", {
-          url: _0x7a2492
-        });
-        if (!_0x1c5102.status) {
-          throw new Error(_0x1c5102.error || "fallback failed");
-        }
-        _0x33518a = extractUrl(_0x1c5102.result);
-        _0x3db0b7 = "HD";
-        if (!_0x33518a || _0x33518a.includes("undefined")) {
-          throw new Error("No download URL found");
+        try {
+          const _f = await free.twitter(_0x7a2492);
+          _0x33518a = _f.url;
+          _0x3db0b7 = _f.quality || "HD";
+        } catch {
+          const _0x1c5102 = await keithGet("/download/twitter", {
+            url: _0x7a2492
+          });
+          if (!_0x1c5102.status) {
+            throw new Error(_0x1c5102.error || "fallback failed");
+          }
+          _0x33518a = extractUrl(_0x1c5102.result);
+          _0x3db0b7 = "HD";
+          if (!_0x33518a || _0x33518a.includes("undefined")) {
+            throw new Error("No download URL found");
+          }
         }
       }
       const _0x165905 = await dlBuffer(_0x33518a);

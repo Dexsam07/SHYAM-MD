@@ -4,6 +4,7 @@ const {
   extractUrl,
   dlBuffer
 } = require("../../lib/keithapi");
+const free = require("../../lib/freeapis");
 const {
   getBotName
 } = require("../../lib/botname");
@@ -41,14 +42,21 @@ module.exports = {
           throw new Error("Casper: no download URL");
         }
       } catch {
-        const _0x31c91c = await keithTry(["/download/fbdl", "/download/fbdown"], {
-          url: _0x4a9a82
-        });
-        _0x1bb712 = extractUrl(_0x31c91c.result);
-        _0x490d1c = "Facebook Video";
-        _0x290dc6 = "HD";
-        if (!_0x1bb712) {
-          throw new Error("No download URL found");
+        try {
+          const _f = await free.facebook(_0x4a9a82);
+          _0x1bb712 = _f.url;
+          _0x490d1c = _f.title || "Facebook Video";
+          _0x290dc6 = _f.quality || "HD";
+        } catch {
+          const _0x31c91c = await keithTry(["/download/fbdl", "/download/fbdown"], {
+            url: _0x4a9a82
+          });
+          _0x1bb712 = extractUrl(_0x31c91c.result);
+          _0x490d1c = "Facebook Video";
+          _0x290dc6 = "HD";
+          if (!_0x1bb712) {
+            throw new Error("No download URL found");
+          }
         }
       }
       const _0xea7b2a = await dlBuffer(_0x1bb712);

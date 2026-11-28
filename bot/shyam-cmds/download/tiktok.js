@@ -4,6 +4,7 @@ const {
   extractUrl,
   dlBuffer
 } = require("../../lib/keithapi");
+const free = require("../../lib/freeapis");
 const {
   getBotName
 } = require("../../lib/botname");
@@ -41,17 +42,24 @@ module.exports = {
           throw new Error("Casper: no video URL");
         }
       } catch {
-        const _0x24e804 = await keithGet("/download/tiktokdl3", {
-          url: _0x3f224f
-        });
-        if (!_0x24e804.status) {
-          throw new Error(_0x24e804.error || "fallback failed");
-        }
-        _0xe04d4d = extractUrl(_0x24e804.result);
-        _0x44cc80 = "TikTok";
-        _0x354579 = "";
-        if (!_0xe04d4d) {
-          throw new Error("No download URL found");
+        try {
+          const _f = await free.tiktok(_0x3f224f);
+          _0xe04d4d = _f.url;
+          _0x44cc80 = (_f.title || "TikTok").slice(0, 50);
+          _0x354579 = _f.author || "";
+        } catch {
+          const _0x24e804 = await keithGet("/download/tiktokdl3", {
+            url: _0x3f224f
+          });
+          if (!_0x24e804.status) {
+            throw new Error(_0x24e804.error || "fallback failed");
+          }
+          _0xe04d4d = extractUrl(_0x24e804.result);
+          _0x44cc80 = "TikTok";
+          _0x354579 = "";
+          if (!_0xe04d4d) {
+            throw new Error("No download URL found");
+          }
         }
       }
       const _0x55461e = await dlBuffer(_0xe04d4d);

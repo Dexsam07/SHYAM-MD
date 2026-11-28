@@ -4,6 +4,7 @@ const {
   extractUrl,
   dlBuffer
 } = require("../../lib/keithapi");
+const free = require("../../lib/freeapis");
 const {
   getBotName
 } = require("../../lib/botname");
@@ -54,14 +55,20 @@ module.exports = {
         } catch {}
       }
       if (!_0x5a9ede) {
-        const _0x2c40d8 = await keithTry(["/download/instadl", "/download/instaposts"], {
-          url: _0x3861b3
-        });
-        _0x5a9ede = extractUrl(_0x2c40d8.result);
-        if (!_0x5a9ede) {
-          throw new Error("No download URL found");
+        try {
+          const _f = await free.instagram(_0x3861b3);
+          _0x5a9ede = _f.url;
+          _0x3dfb1f = _f.isVideo;
+        } catch {
+          const _0x2c40d8 = await keithTry(["/download/instadl", "/download/instaposts"], {
+            url: _0x3861b3
+          });
+          _0x5a9ede = extractUrl(_0x2c40d8.result);
+          if (!_0x5a9ede) {
+            throw new Error("No download URL found");
+          }
+          _0x3dfb1f = _0x5a9ede.includes(".mp4") || _0x5a9ede.includes("video");
         }
-        _0x3dfb1f = _0x5a9ede.includes(".mp4") || _0x5a9ede.includes("video");
       }
       const _0x3e5ccb = await dlBuffer(_0x5a9ede);
       const _0x5f16e3 = "╔═|〔  INSTAGRAM 〕\n║\n║ ▸ *Type* : " + (_0x3dfb1f ? "📹 Video" : "🖼️ Image") + "\n║ ▸ *Size* : " + (_0x3e5ccb.length / 1024 / 1024).toFixed(2) + " MB\n║\n╚═|〔 " + _0x2e5680 + " 〕";

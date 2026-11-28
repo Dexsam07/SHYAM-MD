@@ -5,6 +5,7 @@ const {
   dlBuffer,
   convertTo128kbps
 } = require("../../lib/keithapi");
+const free = require("../../lib/freeapis");
 const {
   getBotName
 } = require("../../lib/botname");
@@ -201,17 +202,25 @@ async function ytDownload(_0x4ae613, _0x37f0a5, _0x468f83, _0x312f1c, _0x5c30d2,
         _0x4bf884 = _0x213d0f.title;
         _0x39dc17 = _0x213d0f.quality;
       } else {
-        const _0x27dcca = await keithTry(KEITH_AUDIO, {
-          url: _0xf95edf
-        });
-        const _0x4c1d98 = extractUrl(_0x27dcca.result);
-        if (!_0x4c1d98) {
-          throw new Error("All audio APIs failed");
+        try {
+          // video se audio nikalte hain (ffmpeg) — direct mp3 APIs band hain
+          const _f = await free.ytVideo(_0xf95edf);
+          _0x16293b = await free.toMp3(await dlBuffer(_f.url));
+          _0x4bf884 = _f.title || "audio";
+          _0x39dc17 = "128kbps";
+        } catch {
+          const _0x27dcca = await keithTry(KEITH_AUDIO, {
+            url: _0xf95edf
+          });
+          const _0x4c1d98 = extractUrl(_0x27dcca.result);
+          if (!_0x4c1d98) {
+            throw new Error("All audio APIs failed");
+          }
+          _0x16293b = await dlBuffer(_0x4c1d98);
+          _0x16293b = await convertTo128kbps(_0x16293b);
+          _0x4bf884 = "audio";
+          _0x39dc17 = "128kbps";
         }
-        _0x16293b = await dlBuffer(_0x4c1d98);
-        _0x16293b = await convertTo128kbps(_0x16293b);
-        _0x4bf884 = "audio";
-        _0x39dc17 = "128kbps";
       }
       const _0x3c54d8 = "╔═|〔  YOUTUBE AUDIO 〕\n║\n║ ▸ *Track*   : " + _0x4bf884 + "\n║ ▸ *Quality* : " + _0x39dc17 + "\n║ ▸ *Size*    : " + (_0x16293b.length / 1024 / 1024).toFixed(2) + " MB\n║\n╚═|〔 " + _0x546c10 + " 〕";
       await _0x4ae613.sendMessage(_0x344bba, {
@@ -232,16 +241,23 @@ async function ytDownload(_0x4ae613, _0x37f0a5, _0x468f83, _0x312f1c, _0x5c30d2,
         _0x258c65 = _0x1a7b69.title;
         _0x5a3cbf = _0x1a7b69.quality;
       } else {
-        const _0x47421c = await keithTry(KEITH_VIDEO, {
-          url: _0xf95edf
-        });
-        const _0x539f73 = extractUrl(_0x47421c.result);
-        if (!_0x539f73) {
-          throw new Error("All video APIs failed");
+        try {
+          const _f = await free.ytVideo(_0xf95edf);
+          _0x12716a = await dlBuffer(_f.url);
+          _0x258c65 = _f.title || "video";
+          _0x5a3cbf = _f.quality || "360p";
+        } catch {
+          const _0x47421c = await keithTry(KEITH_VIDEO, {
+            url: _0xf95edf
+          });
+          const _0x539f73 = extractUrl(_0x47421c.result);
+          if (!_0x539f73) {
+            throw new Error("All video APIs failed");
+          }
+          _0x12716a = await dlBuffer(_0x539f73);
+          _0x258c65 = "video";
+          _0x5a3cbf = "HD";
         }
-        _0x12716a = await dlBuffer(_0x539f73);
-        _0x258c65 = "video";
-        _0x5a3cbf = "HD";
       }
       const _0x27a1fe = "╔═|〔  YOUTUBE VIDEO 〕\n║\n║ ▸ *Title*   : " + _0x258c65 + "\n║ ▸ *Quality* : " + _0x5a3cbf + "\n║ ▸ *Size*    : " + (_0x12716a.length / 1024 / 1024).toFixed(2) + " MB\n║\n╚═|〔 " + _0x546c10 + " 〕";
       await _0x4ae613.sendMessage(_0x344bba, {

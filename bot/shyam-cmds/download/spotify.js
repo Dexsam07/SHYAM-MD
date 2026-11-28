@@ -4,6 +4,7 @@ const {
   dlBuffer,
   convertTo128kbps
 } = require("../../lib/keithapi");
+const free = require("../../lib/freeapis");
 const {
   getBotName
 } = require("../../lib/botname");
@@ -70,20 +71,27 @@ module.exports = {
         }
       }
       if (!_0x5461ae) {
-        const _0x183902 = await keithGet("/download/spotify", {
-          url: _0x53483b
-        });
-        if (!_0x183902.status) {
-          throw new Error(_0x183902.error || "fallback failed");
+        try {
+          const _f = await free.spotify(_0x53483b);
+          _0x55fffc = await dlBuffer(_f.url);
+          _0x3a1540 = ((_f.title || "track") + " - " + (_f.artist || "")).trim().replace(/\s*-\s*$/, "");
+          _0x2d925d = "MP3";
+        } catch {
+          const _0x183902 = await keithGet("/download/spotify", {
+            url: _0x53483b
+          });
+          if (!_0x183902.status) {
+            throw new Error(_0x183902.error || "fallback failed");
+          }
+          const _0x5776f = _0x183902.result?.url || _0x183902.result;
+          if (!_0x5776f) {
+            throw new Error("No fallback URL");
+          }
+          _0x55fffc = await dlBuffer(_0x5776f);
+          _0x55fffc = await convertTo128kbps(_0x55fffc);
+          _0x3a1540 = "track";
+          _0x2d925d = "128kbps";
         }
-        const _0x5776f = _0x183902.result?.url || _0x183902.result;
-        if (!_0x5776f) {
-          throw new Error("No fallback URL");
-        }
-        _0x55fffc = await dlBuffer(_0x5776f);
-        _0x55fffc = await convertTo128kbps(_0x55fffc);
-        _0x3a1540 = "track";
-        _0x2d925d = "128kbps";
       }
       const _0x3b852b = "╔═|〔  SPOTIFY 〕\n║\n║ ▸ *Track*   : " + _0x3a1540 + "\n║ ▸ *Quality* : " + _0x2d925d + "\n║ ▸ *Size*    : " + (_0x55fffc.length / 1024 / 1024).toFixed(2) + " MB\n║\n╚═|〔 " + _0x3775ee + " 〕";
       await _0x436a8a.sendMessage(_0x2585d9, {

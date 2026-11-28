@@ -1,6 +1,7 @@
 const yts = require("yt-search");
 const { dlBuffer } = require("../../lib/keithapi");
 const axios = require("axios");
+const free = require("../../lib/freeapis");
 const { getBotName } = require("../../lib/botname");
 
 function trunc(_0x51d347, _0x3ebbc4 = 38) {
@@ -59,35 +60,54 @@ module.exports = {
       });
       
 let url = _0x5aee42;
-let thumbnail = "";
+      let thumbnail = "";
+      let data = null;
+      let buffer = null;
+      const isLink = /youtu\.?be|youtube\.com/.test(_0x5aee42);
 
-if (!/youtu\.?be|youtube\.com/.test(_0x5aee42)) {
-  const search = await yts(_0x5aee42);
-
-  if (!search.videos?.length) {
-    throw new Error("No search results");
-  }
-
-  url = search.videos[0].url;
-  thumbnail = search.videos[0].thumbnail;
-}
-      
-      const { data } = await axios.get(
-        "https://eliteprotech-apis.zone.id/convert",
-        {
-          params: {
-            url,
-            format: "mp3"
-          },
-          timeout: 45000
+      // 1) Gaane ka naam -> JioSaavn (full song, ~1-3s)
+      if (!isLink) {
+        const song = await free.saavnSong(_0x5aee42);
+        if (song) {
+          try {
+            buffer = await free.toMp3(await dlBuffer(song.url));
+            data = { title: song.artist ? song.title + " - " + song.artist : song.title };
+            thumbnail = song.thumbnail;
+            url = song.url;
+          } catch {
+            buffer = null;
+          }
         }
-      );
-      
-      if (!data.success || !data.downloadURL) {
-        throw new Error("Failed to convert audio.");
       }
-      
-      const buffer = await dlBuffer(data.downloadURL);
+
+      // 2) YouTube: video download karke audio nikalo
+      if (!buffer) {
+        if (!isLink) {
+          const search = await yts(_0x5aee42);
+          if (!search.videos?.length) {
+            throw new Error("No search results");
+          }
+          url = search.videos[0].url;
+          thumbnail = search.videos[0].thumbnail;
+        }
+        try {
+          const vid = await free.ytVideo(url);
+          buffer = await free.toMp3(await dlBuffer(vid.url));
+          data = { title: vid.title };
+          thumbnail = thumbnail || vid.thumbnail;
+        } catch {
+          // 3) purana API (abhi band hai, wapas aaye to kaam karega)
+          const res = await axios.get("https://eliteprotech-apis.zone.id/convert", {
+            params: { url, format: "mp3" },
+            timeout: 45000
+          }).catch(() => null);
+          if (!res?.data?.success || !res?.data?.downloadURL) {
+            throw new Error("Song abhi download nahi ho paya, thodi der baad try karo.");
+          }
+          data = res.data;
+          buffer = await dlBuffer(res.data.downloadURL);
+        }
+      }
       
       const caption = [
   "╭━━━━━━━━━━━━━━━━━━╮",

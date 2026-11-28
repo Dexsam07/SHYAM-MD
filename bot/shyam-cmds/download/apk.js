@@ -4,6 +4,7 @@ const {
   keithGet,
   dlBuffer
 } = require("../../lib/keithapi");
+const free = require("../../lib/freeapis");
 const {
   getBotName
 } = require("../../lib/botname");
@@ -56,9 +57,14 @@ module.exports = {
           key: _0x216046.key
         }
       });
-      const _0x2d1f8c = await keithGet("/search/aptoide", {
-        q: _0x126d3b
-      });
+      let _0x2d1f8c;
+      try {
+        _0x2d1f8c = await free.aptoideSearch(_0x126d3b);
+      } catch {
+        _0x2d1f8c = await keithGet("/search/aptoide", {
+          q: _0x126d3b
+        });
+      }
       if (!_0x2d1f8c?.status) {
         throw new Error(_0x2d1f8c?.error || "Search failed");
       }
