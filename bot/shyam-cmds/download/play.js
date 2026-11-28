@@ -78,7 +78,8 @@ if (!/youtu\.?be|youtube\.com/.test(_0x5aee42)) {
           params: {
             url,
             format: "mp3"
-          }
+          },
+          timeout: 45000
         }
       );
       

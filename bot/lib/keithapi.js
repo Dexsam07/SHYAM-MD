@@ -8,12 +8,35 @@ const CASPER = 'https://apis.xcasper.space';
 const KEITH  = 'https://apiskeith.top';
 const MAX_BYTES = 60 * 1024 * 1024;
 
+// If the primary host cannot be reached at all, skip it for 10 minutes so
+// every command falls through to its fallback at once instead of waiting.
+const CASPER_COOLDOWN_MS = 10 * 60 * 1000;
+const CASPER_CONNECT_MS  = 8000;
+let casperDownUntil = 0;
+
 async function casperGet(path, params = {}, timeoutMs = 30000) {
+    if (Date.now() < casperDownUntil) throw new Error('Casper API unreachable (skipped)');
     const qs  = new URLSearchParams(params).toString();
     const url = `${CASPER}${path}${qs ? '?' + qs : ''}`;
-    const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
-    if (!res.ok) throw new Error(`Casper HTTP ${res.status}`);
-    return res.json();
+    const ctrl = new AbortController();
+    let gotHeaders = false;
+    const connectTimer = setTimeout(() => { if (!gotHeaders) ctrl.abort(); }, Math.min(CASPER_CONNECT_MS, timeoutMs));
+    const totalTimer   = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+        let res;
+        try {
+            res = await fetch(url, { signal: ctrl.signal });
+        } catch (e) {
+            if (!gotHeaders) casperDownUntil = Date.now() + CASPER_COOLDOWN_MS;
+            throw new Error('Casper API unreachable');
+        }
+        gotHeaders = true;
+        if (!res.ok) throw new Error(`Casper HTTP ${res.status}`);
+        return await res.json();
+    } finally {
+        clearTimeout(connectTimer);
+        clearTimeout(totalTimer);
+    }
 }
 
 async function keithGet(path, params = {}) {

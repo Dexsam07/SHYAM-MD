@@ -53,7 +53,7 @@
 
 ## ⚡ PAIRING SITES – CLICK & CONNECT ⚡
 
-> **🪀Ab ranking site bhi clickable - neeche diye gaye saare buttons ko dabao aur apna session code lo!**
+> **🪀Ab ranking site bhi clickable - neeche diye gaye button ko dabao aur apna session code lo!**
 
 <p align="center">
   <!-- #1 -->
@@ -66,49 +66,6 @@
   </a>
 </p>
 
-<p align="center">
-  <!-- #2 -->
-  <a href="https://shyam-md-piar-1-uy18.onrender.com/" target="_blank">
-    <img src="https://img.shields.io/badge/💠_%232-NORMAL_PAIRING-2196F3?style=for-the-badge&logo=whatsapp&logoColor=white" alt="#2 Normal Pairing"/>
-  </a>
-  <br>
-  <a href="https://shyam-md-piar-1-uy18.onrender.com/" target="_blank">
-    <img src="./Shyam/paircode-link.svg" width="195" alt="PAIR_CODE – Device Session ID">
-  </a>
-</p>
-
-<p align="center">
-  <!-- #3 -->
-  <a href="https://shyam-md-piar-ee4f.onrender.com/" target="_blank">
-    <img src="https://img.shields.io/badge/🔵_%233-ALTERNATE_PAIRING-FF5722?style=for-the-badge&logo=whatsapp&logoColor=white" alt="#3 Alternate Pairing"/>
-  </a>
-  <br>
-  <a href="https://shyam-md-piar-ee4f.onrender.com/" target="_blank">
-    <img src="./Shyam/paircode-link.svg" width="195" alt="PAIR_CODE – Device Session ID">
-  </a>
-</p>
-
-<p align="center">
-  <!-- #4 -->
-  <a href="https://shyam-md-ofc.zone.id/" target="_blank">
-    <img src="https://img.shields.io/badge/🟣_%234-SESSION_PAIRING-9C27B0?style=for-the-badge&logo=whatsapp&logoColor=white" alt="#4 Session Pairing"/>
-  </a>
-  <br>
-  <a href="https://shyam-md-ofc.zone.id" target="_blank">
-    <img src="./Shyam/paircode-link.svg" width="195" alt="PAIR_CODE – Device Session ID">
-  </a>
-</p>
-
-<p align="center">
-  <!-- #5 -->
-  <a href="https://the-dex-mini.onrender.com/" target="_blank">
-    <img src="https://img.shields.io/badge/🤖_%235-MINI_BOT-FF9800?style=for-the-badge&logo=whatsapp&logoColor=white" alt="#5 Mini Bot"/>
-  </a>
-  <br>
-  <a href="https://the-dex-mini.onrender.com/" target="_blank">
-    <img src="./Shyam/paircode-link.svg" width="195" alt="PAIR_CODE – Device Session ID">
-  </a>
-</p>
 
 ---
 
@@ -165,7 +122,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [24.x]
+        node-version: [20.x]
 
     steps:
     - name: Checkout repository
@@ -255,7 +212,7 @@ jobs:
 Topic Hinglish Me Samjho
 Bot Ka Naam SHYAM-MD – WhatsApp Auto-Reply Bot
 Language JavaScript (Node.js) – Full Stack
-Pairing Sites 5 buttons upar diye hain (neon style) – #1 fastest, #2 normal, #3 alternate, #4 session, #5 mini
+Pairing Sites Upar pairing button diya hai (neon style) – #1 fastest
 Deployment Heroku, Koyeb, Railway, Bot-Hosting, Render – sab pe deploy kar sakte ho
 GitHub Workflow Free auto-deploy ke liye YAML code diya hai – error fixed
 Warning WhatsApp official nahi hai, misuse mat karo, account ban ho sakta hai
@@ -279,7 +236,7 @@ npm install
 npm start
 ```
 
-📌 Note: Pairing code ke liye upar diye gaye paanch (5) buttons mein se kisi ek par click karo, site open karo aur session ID generate karke bot mein daalo.
+📌 Note: Pairing code ke liye upar diye gaye pairing button par click karo, site open karo aur session ID generate karke bot mein daalo.
 
 ---
 

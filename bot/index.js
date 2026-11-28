@@ -6747,7 +6747,7 @@ async function handleConnectionCloseSilently(lastDisconnect, loginMode, phoneNum
       UltraCleanLogger.error("❌ Session logged out permanently after multiple attempts.");
       UltraCleanLogger.error("❌ Your SESSION_ID has expired or been revoked by WhatsApp.");
       UltraCleanLogger.error("❌ Please generate a new SESSION_ID and update your environment.");
-      UltraCleanLogger.info("💡 To fix: Get a new SESSION_ID → https://dex-pair-ai.onrender.com/session → set it in your .env → restart the bot.");
+      UltraCleanLogger.info("💡 To fix: Get a new SESSION_ID → https://dex-pair-ai-nhc6.onrender.com/ → set it in your .env → restart the bot.");
       return;
     }
     // First 401 after a restart is often transient — retry WITHOUT wiping session
@@ -6794,7 +6794,7 @@ async function handleConnectionCloseSilently(lastDisconnect, loginMode, phoneNum
     if (connectionAttempts >= 3) {
       UltraCleanLogger.error(`❌ Auth error (${statusCode}) persisted after ${connectionAttempts} attempts.`);
       UltraCleanLogger.error("❌ Your session is no longer valid. Please generate a new SESSION_ID.");
-      UltraCleanLogger.info("💡 To fix: Get a new SESSION_ID → https://dex-pair-ai.onrender.com/session → set it in your .env → restart the bot.");
+      UltraCleanLogger.info("💡 To fix: Get a new SESSION_ID → https://dex-pair-ai-nhc6.onrender.com/ → set it in your .env → restart the bot.");
       return;
     }
     // First 403 after restart — retry without wiping session

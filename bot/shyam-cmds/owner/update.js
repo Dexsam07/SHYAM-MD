@@ -43,7 +43,8 @@ async function getLatestCommit() {
                     resolve({ sha: json.sha, message: json.commit?.message?.split('\n')[0] || '' });
                 } catch { reject(new Error('Failed to parse GitHub response')); }
             });
-        }).on('error', reject);
+        }).on('error', reject)
+          .setTimeout(15000, function () { this.destroy(new Error('Request timed out')); });
     });
 }
 
@@ -89,7 +90,8 @@ async function downloadZip(url) {
                 res.on('data', chunk => chunks.push(chunk));
                 res.on('end', () => resolve(Buffer.concat(chunks)));
                 res.on('error', reject);
-            }).on('error', reject);
+            }).on('error', reject)
+              .setTimeout(120000, function () { this.destroy(new Error('Download timed out')); });
         };
         request(url);
     });

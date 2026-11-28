@@ -2,7 +2,7 @@ services:
   - type: web
     name: shyam-md
     runtime: docker
-    dockerfilePath: lib/Dockerfile
+    dockerfilePath: Dockerfile
     envVars:
       - key: SESSION_ID
         value: ""
@@ -22,4 +22,4 @@ services:
         value: ""
       - key: DB_URL
         value: ""
-    startCommand: npm run start:optimized
+    dockerCommand: npm start

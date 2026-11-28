@@ -1,6 +1,6 @@
 /**
  * • Protected by DEX MIDNIGHT CYBER 🪀
- * • Editor: mother fucker ☠️
+ * • Editor: MR Shyam (Midnight-Dex)
  * • Smart Launcher V2 — Health Check + Auto Backup + Auto Recovery
  */
 'use strict';

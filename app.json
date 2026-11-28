@@ -1,6 +1,6 @@
 {
   "name": "SHYAM-MD",
-  "description": "A powerful WhatsApp bot with 255+ commands — AI, Games, Group Management, Media Tools, Anti-ViewOnce, Auto-reactions & more. Built with Baileys & Node.js.",
+  "description": "A powerful WhatsApp bot with 310+ commands — AI, Games, Group Management, Media Tools, Anti-ViewOnce, Auto-reactions & more. Built with Baileys & Node.js.",
   "image": "https://raw.githubusercontent.com/dexsam07/SHYAM-MD/main/assets/xd-logo.jpg",
   "logo": "https://raw.githubusercontent.com/dexsam07/SHYAM-MD/main/assets/xd-logo.jpg",
   "repository": "https://github.com/dexsam07/SHYAM-MD",
@@ -13,7 +13,7 @@
   ],
   "env": {
     "SESSION_ID": {
-      "description": "Your session ID — get it FREE at: https://dex-pair-ai.onrender.com//session",
+      "description": "Your session ID — get it FREE at: https://dex-pair-ai-nhc6.onrender.com/",
       "value": "DEX~",
       "required": true
     },

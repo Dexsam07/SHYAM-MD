@@ -6,7 +6,7 @@ const OWN_REPO = "dexsam07/SHYAM-MD";
 const OWN_BRANCH = "main";
 
 const YOUTUBE_DEPLOY = "https://youtu.be/Hmp17yyU9Xc?si=ZDOCs21B5ly4k-xQ";
-const SESSION_ID = "https://dex-sessions.zone.id/";
+const SESSION_ID = "https://dex-pair-ai-nhc6.onrender.com/";
 const WHATSAPP_CHANNEL = "https://whatsapp.com/channel/0029VbBgXTsKwqSKZKy38w2o";
 
 function run(cmd) {
@@ -64,7 +64,8 @@ function ghGet(path) {
           reject(new Error("Parse error"));
         }
       });
-    }).on("error", reject);
+    }).on("error", reject)
+      .setTimeout(15000, function () { this.destroy(new Error("Request timed out")); });
   });
 }
 

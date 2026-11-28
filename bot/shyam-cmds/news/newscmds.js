@@ -12,7 +12,8 @@ function fetchText(url) {
             let data = '';
             res.on('data', d => data += d);
             res.on('end', () => resolve(data));
-        }).on('error', reject);
+        }).on('error', reject)
+          .setTimeout(15000, function () { this.destroy(new Error('Request timed out')); });
     });
 }
 
