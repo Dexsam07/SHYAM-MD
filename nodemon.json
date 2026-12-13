@@ -12,5 +12,5 @@
     "coverage",
     "bin"
   ],
-  "exec": "node bot/index.js"
+  "exec": "node index.js"
 }

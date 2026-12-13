@@ -2,15 +2,15 @@
   "name": "shyam-md",
   "version": "1.3.0",
   "description": "SHYAM-MD WhatsApp Bot",
-  "main": "index.js",
+  "main": "../index.js",
   "type": "commonjs",
   "engines": {
     "node": "20.x",
     "npm": ">=9"
   },
   "scripts": {
-    "start": "node index.js",
-    "dev": "node index.js"
+    "start": "node ../index.js",
+    "dev": "node ../index.js"
   },
   "dependencies": {
     "@distube/ytdl-core": "^4.16.12",
