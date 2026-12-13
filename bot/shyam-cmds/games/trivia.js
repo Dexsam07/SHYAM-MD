@@ -52,7 +52,7 @@ async function fetchTrivia(_0x24bb72) {
 }
 module.exports = [{
   name: "trivia",
-  aliases: ["quiz", "triviastart", "startquiz"],
+  aliases: ["triviastart", "startquiz"],
   description: "Start a trivia question — .trivia [category]",
   category: "games",
   async execute(_0x3847ea, _0x5d1fe9, _0x1e6de4, _0x4e2f0d) {
@@ -122,11 +122,11 @@ module.exports = [{
     const _0x129f4f = getBotName();
     const _0x348b04 = pending.get(_0x3a6179);
     if (!_0x348b04) {
-      return;
+      return _0x487caf.sendMessage(_0x3a6179, { text: "╔═|〔  TRIVIA 🧠 〕\n║\n║ ▸ Koi question active nahi hai. *" + _0x18ff28 + "trivia* se shuru karo.\n║\n╚═|〔 " + _0x129f4f + " 〕" }, { quoted: _0x5cb450 });
     }
     const _0x5a663d = (_0x385e02[0] || "").toUpperCase().trim();
     if (!["A", "B", "C", "D"].includes(_0x5a663d)) {
-      return;
+      return _0x487caf.sendMessage(_0x3a6179, { text: "╔═|〔  TRIVIA 🧠 〕\n║\n║ ▸ Sirf A, B, C ya D bhejo.\n║\n╚═|〔 " + _0x129f4f + " 〕" }, { quoted: _0x5cb450 });
     }
     clearTimeout(_0x348b04.timer);
     pending.delete(_0x3a6179);
@@ -164,3 +164,4 @@ module.exports = [{
     });
   }
 }];
+module.exports.hasActive = (chatId) => pending.has(chatId);

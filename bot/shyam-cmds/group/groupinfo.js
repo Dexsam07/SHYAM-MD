@@ -28,11 +28,11 @@ module.exports = {
         contextInfo: {
           forwardedNewsletterMessageInfo: {
             newsletterJid: CHANNEL_ID,
-            newsletterName: "GAAJU MD ULTRA",
+            newsletterName: "SHYAM-MD",
             serverMessageId: 1
           },
           externalAdReply: {
-            title: "GAAJU MD ULTRA",
+            title: "SHYAM-MD",
             body: "View Channel",
             mediaType: 1,
             renderLargerThumbnail: false,
@@ -74,11 +74,11 @@ module.exports = {
         contextInfo: {
           forwardedNewsletterMessageInfo: {
             newsletterJid: CHANNEL_ID,
-            newsletterName: "GAAJU MD ULTRA",
+            newsletterName: "SHYAM-MD",
             serverMessageId: 1
           },
           externalAdReply: {
-            title: "GAAJU MD ULTRA",
+            title: "SHYAM-MD",
             body: "View Channel",
             mediaType: 1,
             renderLargerThumbnail: false,
@@ -97,11 +97,11 @@ module.exports = {
         contextInfo: {
           forwardedNewsletterMessageInfo: {
             newsletterJid: CHANNEL_ID,
-            newsletterName: "GAAJU MD ULTRA",
+            newsletterName: "SHYAM-MD",
             serverMessageId: 1
           },
           externalAdReply: {
-            title: "GAAJU MD ULTRA",
+            title: "SHYAM-MD",
             body: "View Channel",
             mediaType: 1,
             renderLargerThumbnail: false,

@@ -10,7 +10,7 @@ const LOGO_PATH = path.join(__dirname, '../../../assets/dex-logo.jpg');
 
 const CHANNEL_URL = 'https://whatsapp.com/channel/0029VbBgXTsKwqSKZKy38w2o';
 
-let BOT_VERSION = 'v3.2.0';
+let BOT_VERSION = 'v1.3.0';
 try {
     const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '../../package.json'), 'utf8'));
     if (pkg.version) BOT_VERSION = `v${pkg.version}`;
@@ -90,7 +90,7 @@ function getCategoryData() {
                     const raw = mod.default || mod;
                     const list = Array.isArray(raw) ? raw : (raw?.name ? [raw] : []);
                     for (const cmd of list) {
-                        if (cmd?.name) names.push(cmd.name);
+                        if (cmd?.name && !cmd.hidden) names.push(cmd.name);
                     }
                 } catch {}
             }

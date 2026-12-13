@@ -66,7 +66,7 @@ module.exports = {
     }
     if (!_0x3ec8c2 || !_0x401b47) {
       return _0x1d698f.sendMessage(_0x2347ce, {
-        text: ["╔═|〔  SHIP ❤️ 〕", "║", "║ ▸ *Usage* : " + _0x201cc0 + "ship <name1> + <name2>", "║ ▸ *Example* : " + _0x201cc0 + "ship Toosii + Amara", "║ ▸ *Example* : " + _0x201cc0 + "ship John and Jane", "║", "╚═|〔 " + _0x1cb9c1 + " 〕"].join("\n")
+        text: ["╔═|〔  SHIP ❤️ 〕", "║", "║ ▸ *Usage* : " + _0x201cc0 + "ship <name1> + <name2>", "║ ▸ *Example* : " + _0x201cc0 + "ship Shyam + Amara", "║ ▸ *Example* : " + _0x201cc0 + "ship John and Jane", "║", "╚═|〔 " + _0x1cb9c1 + " 〕"].join("\n")
       }, {
         quoted: _0x21decd
       });

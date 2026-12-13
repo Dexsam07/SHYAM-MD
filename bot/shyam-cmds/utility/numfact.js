@@ -10,20 +10,20 @@ const TYPES = {
   year: "year",
   random: "random"
 };
-async function getNumberFact(_0x5c0d08, _0x202949 = "trivia") {
-  const _0xed4e8c = _0x5c0d08 === "random" ? "random" : encodeURIComponent(_0x5c0d08);
-  const _0x33e7a6 = "http://numbersapi.com/" + _0xed4e8c + "/" + _0x202949 + "?json=true";
-  const _0x8ab01e = await fetch(_0x33e7a6, {
-    signal: AbortSignal.timeout(10000)
-  });
-  if (!_0x8ab01e.ok) {
-    throw new Error("HTTP " + _0x8ab01e.status);
+async function getNumberFact(num, type = "trivia") {
+  const n = num === "random" ? Math.floor(Math.random() * 1000) : Number(num);
+  const facts = [];
+  if (Number.isInteger(n)) {
+    facts.push(n + " is an " + (n % 2 === 0 ? "even" : "odd") + " number.");
+    if (n > 1) { let prime = true; for (let i = 2; i * i <= n; i++) if (n % i === 0) { prime = false; break; } facts.push(prime ? n + " is a prime number." : n + " is a composite number."); }
+    facts.push(n + " squared is " + (n * n) + " and cubed is " + (n * n * n) + ".");
+    if (n >= 1000 && n <= 2100) facts.push("The year " + n + " was " + (n % 4 === 0 && (n % 100 !== 0 || n % 400 === 0) ? "a leap year." : "not a leap year."));
+    const divs = []; for (let i = 1; i <= Math.min(Math.abs(n), 100); i++) if (n % i === 0) divs.push(i);
+    if (divs.length) facts.push("Divisors of " + n + " (up to 100): " + divs.join(", ") + ".");
+  } else {
+    facts.push(n + " in binary (integer part) is " + Math.floor(Math.abs(n)).toString(2) + ".");
   }
-  const _0x3ef9d4 = await _0x8ab01e.json();
-  if (!_0x3ef9d4.text) {
-    throw new Error("No fact returned");
-  }
-  return _0x3ef9d4;
+  return { number: n, text: facts.join(" ") };
 }
 module.exports = {
   name: "numfact",

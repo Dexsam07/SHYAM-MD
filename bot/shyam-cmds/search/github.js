@@ -25,7 +25,7 @@ function parseGHUser(args) {
 
 async function ghFetch(path) {
     const headers = {
-        'User-Agent': 'Gaaju/1.0',
+        'User-Agent': 'SHYAM-MD/1.3',
         'Accept': 'application/vnd.github.v3+json',
     };
     const token = process.env.GITHUB_PERSONAL_ACCESS_TOKEN;

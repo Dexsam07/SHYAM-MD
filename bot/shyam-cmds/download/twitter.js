@@ -47,6 +47,11 @@ module.exports = {
           const _f = await free.twitter(_0x7a2492);
           _0x33518a = _f.url;
           _0x3db0b7 = _f.quality || "HD";
+          if (_f.isVideo === false) {
+            const _buf = await dlBuffer(_0x33518a);
+            const _cap = "╔═|〔  TWITTER / X 〕\n║\n║ ▸ *Type*   : Photo\n║ ▸ *Size*   : " + (_buf.length / 1024 / 1024).toFixed(2) + " MB\n║\n╚═|〔 " + _0x55752b + " 〕";
+            return await _0x56d461.sendMessage(_0x408b51, { image: _buf, caption: _cap }, { quoted: _0x25d84f });
+          }
         } catch {
           const _0x1c5102 = await keithGet("/download/twitter", {
             url: _0x7a2492

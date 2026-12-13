@@ -9,6 +9,13 @@ let LOCAL = {};
 try {
   LOCAL = JSON.parse(fs.readFileSync(path.join(__dirname, "../../data/quotes.json"), "utf-8"));
 } catch {}
+if (!Object.keys(LOCAL).length) LOCAL = { motivation: [
+  { q: "Mehnat ka koi shortcut nahi hota.", a: "SHYAM-MD" },
+  { q: "Har din kal se behtar bano.", a: "SHYAM-MD" },
+  { q: "Girna haar nahi, ruk jana haar hai.", a: "SHYAM-MD" },
+  { q: "Sapne wahi sach hote hain jinke liye neend kurban hoti hai.", a: "SHYAM-MD" },
+  { q: "Waqt sabka aata hai, bas rukna mat.", a: "SHYAM-MD" }
+] };
 const ALL_CATS = Object.keys(LOCAL);
 function pickLocal(_0x3851b0) {
   if (!_0x3851b0) {
@@ -44,7 +51,7 @@ async function fetchApiQuote(_0x42600a) {
   const _0x3a54fa = _0x42600a ? "https://zenquotes.io/api/quotes/" + encodeURIComponent(_0x42600a) : "https://zenquotes.io/api/random";
   const _0x43a554 = await fetch(_0x3a54fa, {
     headers: {
-      "User-Agent": "TOOSII-XD-Bot/1.0"
+      "User-Agent": "SHYAM-MD/1.3"
     },
     signal: AbortSignal.timeout(10000)
   });

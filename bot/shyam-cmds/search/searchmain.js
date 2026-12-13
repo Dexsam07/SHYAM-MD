@@ -58,10 +58,18 @@ const lyricsCmd = {
         }, { quoted: msg });
         try {
             await sock.sendMessage(chatId, { react: { text: '🎵', key: msg.key } });
-            const data = await casperGet('/api/search/lyrics', { q: query });
-            if (!data.success || !data.tracks?.length) throw new Error('No lyrics found');
-
-            const track = data.tracks[0];
+            let track = null;
+            try {
+                const r = await fetch('https://lrclib.net/api/search?q=' + encodeURIComponent(query), { signal: AbortSignal.timeout(15000), headers: { 'User-Agent': 'SHYAM-MD/1.3' } });
+                const arr = r.ok ? await r.json() : [];
+                const hit = Array.isArray(arr) ? arr.find(x => x.plainLyrics) : null;
+                if (hit) track = { name: hit.trackName, trackName: hit.artistName, lyrics: hit.plainLyrics };
+            } catch {}
+            if (!track) {
+                const data = await casperGet('/api/search/lyrics', { q: query });
+                if (!data.success || !data.tracks?.length) throw new Error('No lyrics found');
+                track = data.tracks[0];
+            }
             const lyricsText = (track.lyrics || track.plainLyrics || '').substring(0, 3000);
             if (!lyricsText) throw new Error('Lyrics not available for this song');
 

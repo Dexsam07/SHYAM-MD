@@ -169,7 +169,7 @@ module.exports = {
       }
       const _0x49c203 = _0x433f96?.participant || _0x5d554a;
       const _0x8b05d6 = await resolvePhone(_0x395ce8, _0x1352e9, _0x49c203);
-      const _0x4c9833 = _0x54736c?.BOT_NAME || BOT_NAME || "Toosii AI";
+      const _0x4c9833 = _0x54736c?.BOT_NAME || BOT_NAME || "SHYAM AI";
       const _0x21cb34 = new Date().toLocaleString("en-US", {
         month: "short",
         day: "2-digit",

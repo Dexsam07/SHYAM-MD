@@ -56,7 +56,7 @@ module.exports = {
                 text: `✅ *Channel JID resolved and saved!*\n\n` +
                       `📢 *Name:* ${info.name || 'Unknown'}\n` +
                       `🆔 *JID:* \`${newsletterJid}\`\n\n` +
-                      `The menu command will now show the "Forwarded from ${info.name || 'GAAJU-MD ULTRA'}" header.\n` +
+                      `The menu command will now show the "Forwarded from ${info.name || 'SHYAM-MD'}" header.\n` +
                       `No restart needed — active immediately.`,
             }, { quoted: msg });
 

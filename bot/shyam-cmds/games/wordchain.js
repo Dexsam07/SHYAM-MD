@@ -22,7 +22,7 @@ module.exports = [
                 }, { quoted: msg });
             }
 
-            const startWord = (args[0] || 'chain').toLowerCase().replace(/[^a-z]/g, '');
+            const startWord = (args[0] || 'chain').toLowerCase().replace(/[^a-z]/g, '') || 'chain';
             games.set(chatId, {
                 lastWord: startWord,
                 used: new Set([startWord]),
@@ -116,3 +116,5 @@ module.exports = [
         }
     }
 ];
+module.exports.hasActive = (chatId) => games.has(chatId);
+module.exports.nextLetter = (chatId) => games.get(chatId)?.lastWord?.slice(-1) || '';

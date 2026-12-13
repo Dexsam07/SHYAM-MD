@@ -3,15 +3,54 @@
 const {
   getBotName
 } = require("../../lib/botname");
-const BASE = "https://apiskeith.top";
-async function kFetch(_0x5aadcb) {
-  const _0x3798af = await fetch("" + BASE + _0x5aadcb, {
-    signal: AbortSignal.timeout(15000)
-  });
-  if (!_0x3798af.ok) {
-    throw new Error("HTTP " + _0x3798af.status);
+async function jFetch(url) {
+  const r = await fetch(url, { signal: AbortSignal.timeout(15000), headers: { "User-Agent": "SHYAM-MD/1.3" } });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
+}
+async function aiText(prompt) {
+  let lastErr;
+  for (let i = 0; i < 3; i++) {
+    try {
+      const r = await fetch("https://text.pollinations.ai/" + encodeURIComponent(prompt) + "?model=openai", { signal: AbortSignal.timeout(30000), headers: { "User-Agent": "SHYAM-MD/1.3" } });
+      if (!r.ok) throw new Error("AI HTTP " + r.status);
+      return (await r.text()).trim();
+    } catch (e) { lastErr = e; await new Promise(r => setTimeout(r, 3000)); }
   }
-  return _0x3798af.json();
+  throw lastErr;
+}
+async function kFetch(path) {
+  if (path.startsWith("/bible/search")) {
+    const q = decodeURIComponent(path.split("q=")[1] || "");
+    // bible-api.com reference search: try as reference, else AI verses
+    try {
+      const d = await jFetch("https://bible-api.com/" + encodeURIComponent(q) + "?translation=web");
+      if (d.verses?.length) return { result: { verses: d.verses.map(v => ({ reference: v.book_name + " " + v.chapter + ":" + v.verse, text: v.text })), totalResults: d.verses.length, version: "WEB" } };
+    } catch {}
+    const ans = await aiText("Give 3 Bible verses about: " + q + ". Format each line as: Reference - verse text");
+    const verses = ans.split("\n").filter(l => l.trim()).slice(0, 4).map(l => { const i = l.indexOf("-"); return { reference: i > 0 ? l.slice(0, i).trim() : "Bible", text: i > 0 ? l.slice(i + 1).trim() : l.trim() }; });
+    return { result: { verses, totalResults: verses.length, version: "WEB" } };
+  }
+  if (path === "/random/bible") {
+    const d = await jFetch("https://bible-api.com/data/web/random");
+    const v = d.random_verse || {};
+    return { result: { verse: { book_name: v.book, chapter: v.chapter, verse: v.verse, text: v.text }, translation: { name: d.translation?.name || "WEB" } } };
+  }
+  if (path.startsWith("/ai/bible")) {
+    const q = decodeURIComponent(path.split("q=")[1] || "");
+    const ans = await aiText("Answer from the Bible in simple words: " + q);
+    return { result: { answer: ans, verses: [], translation: "WEB" } };
+  }
+  if (path === "/surahlist") {
+    const d = await jFetch("https://api.alquran.cloud/v1/surah");
+    return { result: { data: d.data || [] } };
+  }
+  if (path.startsWith("/ai/muslim")) {
+    const q = decodeURIComponent(path.split("q=")[1] || "");
+    const ans = await aiText("Answer from the Quran and Islam in simple respectful words: " + q);
+    return { result: { answer: ans, results: [{ surah_name: "Answer", ayah: "", text: ans }] } };
+  }
+  throw new Error("Unknown route");
 }
 const bibleCmd = {
   name: "biblesearch",

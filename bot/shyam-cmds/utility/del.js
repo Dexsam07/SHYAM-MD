@@ -12,8 +12,8 @@ module.exports = {
     const _0x3c5c63 = _0x595d2a.key.remoteJid;
     const _0xda6fb1 = _0x3c5c63.endsWith("@g.us");
     const _0x4aab17 = getBotName();
-    const _0x3eaf2d = _0x558292.isOwner();
-    const _0x1d9afe = _0x558292.isSudo();
+    const _0x3eaf2d = typeof _0x558292?.isOwner === "function" ? _0x558292.isOwner() : !!_0x558292?.isOwnerUser;
+    const _0x1d9afe = typeof _0x558292?.isSudo === "function" ? _0x558292.isSudo() : !!_0x558292?.isSudoUser;
     const _0x4b61e3 = _0x595d2a.message?.extendedTextMessage?.contextInfo || _0x595d2a.message?.imageMessage?.contextInfo || _0x595d2a.message?.videoMessage?.contextInfo || _0x595d2a.message?.audioMessage?.contextInfo || _0x595d2a.message?.documentMessage?.contextInfo || _0x595d2a.message?.stickerMessage?.contextInfo;
     if (!_0x4b61e3?.stanzaId) {
       return _0x4bd12e.sendMessage(_0x3c5c63, {

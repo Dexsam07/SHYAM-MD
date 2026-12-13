@@ -10,7 +10,7 @@ async function fetchMeme(_0x4d333a = "") {
   const _0x2b54db = await fetch(_0x3d782b, {
     signal: AbortSignal.timeout(15000),
     headers: {
-      "User-Agent": "Gaaju/1.0"
+      "User-Agent": "SHYAM-MD/1.3"
     }
   });
   if (!_0x2b54db.ok) {

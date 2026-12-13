@@ -6,6 +6,7 @@ const {
 const {
   getBotName
 } = require("../../lib/botname");
+const free = require("../../lib/freeapis");
 async function fetchImg(_0x44eae1, _0x53e6b4 = 20000) {
   const _0x5e66d5 = new AbortController();
   const _0x4e77d4 = setTimeout(() => _0x5e66d5.abort(), _0x53e6b4);
@@ -14,7 +15,7 @@ async function fetchImg(_0x44eae1, _0x53e6b4 = 20000) {
       signal: _0x5e66d5.signal,
       redirect: "follow",
       headers: {
-        "User-Agent": "Gaaju/1.0"
+        "User-Agent": "SHYAM-MD/1.3"
       }
     });
     if (!_0x2f9b19.ok) {
@@ -32,7 +33,7 @@ async function fetchJson(_0x4a5323, _0x17ff96 = 12000) {
     const _0x2d3af4 = await fetch(_0x4a5323, {
       signal: _0x1ffafb.signal,
       headers: {
-        "User-Agent": "Gaaju/1.0"
+        "User-Agent": "SHYAM-MD/1.3"
       }
     });
     if (!_0x2d3af4.ok) {
@@ -60,7 +61,7 @@ const wallpaperCmd = {
         }
       });
       const _0x17a133 = Math.floor(Math.random() * 1000000);
-      const _0x235ae4 = await fetchImg("https://loremflickr.com/1920/1080/" + encodeURIComponent(_0x493c33) + "?lock=" + _0x17a133);
+      const _0x235ae4 = await fetchImg(await free.wikimediaImage(_0x493c33));
       const _0x49ebaa = Buffer.from(await _0x235ae4.arrayBuffer());
       if (_0x49ebaa.length < 5000) {
         throw new Error("No image returned");

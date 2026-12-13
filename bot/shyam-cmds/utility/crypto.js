@@ -8,7 +8,7 @@ async function cgFetch(_0xf2af70) {
   const _0x1ac38a = await fetch("" + CG + _0xf2af70, {
     signal: AbortSignal.timeout(15000),
     headers: {
-      "User-Agent": "Gaaju/1.0",
+      "User-Agent": "SHYAM-MD/1.3",
       Accept: "application/json"
     }
   });

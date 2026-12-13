@@ -37,22 +37,23 @@ function resolveSign(_0x11079d) {
   const _0x191a58 = _0x11079d.toLowerCase();
   return SIGN_ALIASES[_0x191a58] || (SIGNS[_0x191a58] !== undefined ? _0x191a58 : null);
 }
-async function getHoroscope(_0x578acb, _0x4ccc65 = "today") {
-  const _0x398e09 = await fetch("https://aztro.sameerkumar.website/?sign=" + _0x578acb + "&day=" + _0x4ccc65, {
-    method: "POST",
-    signal: AbortSignal.timeout(15000),
-    headers: {
-      "Content-Type": "application/json"
-    }
-  });
-  if (!_0x398e09.ok) {
-    throw new Error("API HTTP " + _0x398e09.status);
-  }
-  const _0x668ae7 = await _0x398e09.json();
-  if (_0x668ae7.status === "error" || !_0x668ae7.description) {
-    throw new Error("No horoscope returned");
-  }
-  return _0x668ae7;
+async function getHoroscope(sign, day = "today") {
+  const moods = ["Energetic", "Calm", "Focused", "Cheerful", "Determined", "Relaxed", "Bold"];
+  const colors = ["Red", "Blue", "Green", "Gold", "Purple", "White", "Orange"];
+  const lines = [
+    "Aaj ka din naye kaam shuru karne ke liye achha hai. Apne plan par bharosa rakho.",
+    "Paisa aur kaam dono me sudhaar ke sanket hain. Jaldbazi se bacho.",
+    "Doston aur parivaar ke saath samay bitane se mann halka hoga.",
+    "Koi purani rukawat aaj khatm ho sakti hai. Dhairya rakho.",
+    "Sehat par dhyan do, neend poori lo aur paani zyada piyo.",
+    "Aaj koi achhi khabar mil sakti hai. Apna kaam imaandari se karo.",
+    "Naye logon se mulaqat faydemand hogi. Muskurahat banaye rakho."
+  ];
+  const d = new Date(); if (day === "tomorrow") d.setDate(d.getDate() + 1); if (day === "yesterday") d.setDate(d.getDate() - 1);
+  let seed = d.getFullYear() * 372 + (d.getMonth() + 1) * 31 + d.getDate();
+  for (const ch of sign) seed += ch.charCodeAt(0) * 7;
+  const pick = arr => arr[seed % arr.length];
+  return { description: pick(lines), mood: pick(moods), color: pick(colors), lucky_number: String((seed % 9) + 1), lucky_time: ((seed % 12) + 1) + ":00", compatibility: Object.keys(SIGNS)[seed % 12] };
 }
 module.exports = {
   name: "horoscope",

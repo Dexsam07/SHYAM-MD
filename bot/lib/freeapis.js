@@ -93,10 +93,12 @@ function twitter(url) {
             const m = String(url).match(/(?:twitter|x)\.com\/([^/?#]+)\/status(?:es)?\/(\d+)/i);
             if (!m) return null;
             // FxTwitter blocks browser user-agents; it asks bots to identify themselves.
-            const d = await getJson('https://api.fxtwitter.com/' + m[1] + '/status/' + m[2], 15000, { 'User-Agent': 'SHYAM-MD-Bot/1.2' });
+            const d = await getJson('https://api.fxtwitter.com/' + m[1] + '/status/' + m[2], 15000, { 'User-Agent': 'SHYAM-MD-Bot/1.3' });
             const v = d?.tweet?.media?.videos?.[0];
-            if (!isHttp(v?.url)) return null;
-            return { url: v.url, quality: v.height ? v.height + 'p' : 'HD' };
+            if (isHttp(v?.url)) return { url: v.url, quality: v.height ? v.height + 'p' : 'HD', isVideo: true };
+            const ph = d?.tweet?.media?.photos?.[0];
+            if (isHttp(ph?.url)) return { url: ph.url, quality: 'Photo', isVideo: false };
+            return null;
         }
     ]);
 }
@@ -205,4 +207,138 @@ function toMp3(inputBuffer) {
     });
 }
 
-module.exports = { tiktok, facebook, instagram, twitter, ytVideo, spotify, saavnSong, aptoideSearch, ttsUrl, toMp3, firstOk };
+// ── Image search (Wikimedia Commons, free) ────────────────────────────────
+async function wikimediaImage(query) {
+    const url = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&prop=imageinfo&iiprop=url|mime&iiurlwidth=1280&gsrlimit=20&gsrsearch=' + enc(query + ' filetype:bitmap');
+    const d = await getJson(url, 15000);
+    const pages = Object.values(d?.query?.pages || {});
+    const imgs = pages.map(p => p.imageinfo?.[0]).filter(i => i && /image\/(jpeg|png)/.test(i.mime || '') && (i.thumburl || i.url));
+    if (!imgs.length) throw new Error('No image found');
+    const pick = imgs[Math.floor(Math.random() * imgs.length)];
+    return pick.thumburl || pick.url;
+}
+
+
+// Loose Saavn search (NCS/SoundCloud fallback — pehla playable result)
+async function saavnLoose(query) {
+    try {
+        const d = await getJson('https://www.jiosaavn.com/api.php?__call=search.getResults&_format=json&_marker=0&api_version=4&ctx=web6dot0&n=8&q=' + enc(query), 10000);
+        for (const song of (d?.results || [])) {
+            if (song?.type !== 'song') continue;
+            const link = saavnUrl(song.more_info?.encrypted_media_url);
+            if (!link) continue;
+            const artist = unHtml((song.more_info?.artistMap?.primary_artists || []).map(a => a?.name).filter(Boolean).join(', '));
+            return { url: link.replace(/_96\.(mp4|m4a)$/i, '_160.$1'), title: unHtml(song.title), artist };
+        }
+    } catch {}
+    return null;
+}
+
+// ── Siputzx + direct scrape sources (live-checked 2026-12-13) ────────────
+const SIPUTZX = 'https://api.siputzx.my.id/api';
+
+async function pinterest(url) {
+    return firstOk('Pinterest', [
+        async () => {
+            const res = await fetch(url, { signal: AbortSignal.timeout(20000), headers: { 'User-Agent': UA }, redirect: 'follow' });
+            if (!res.ok) return null;
+            const html = await res.text();
+            const unesc = u => u.replace(/\\u002F/g, '/').replace(/\\/g, '');
+            const vid = html.match(/https:\/\/v\.pinimg\.com\/videos\/[^\s"'\\]+\.mp4/);
+            if (vid) return { url: unesc(vid[0]), isVideo: true };
+            const imgs = [...html.matchAll(/https:\/\/i\.pinimg\.com\/originals\/[^\s"'\\]+\.(?:jpg|png|webp)/g)].map(m => unesc(m[0]));
+            if (imgs.length) return { url: imgs[0], isVideo: false };
+            const any = html.match(/https:\/\/i\.pinimg\.com\/\d+x\/[^\s"'\\]+\.(?:jpg|png|webp)/);
+            return any ? { url: unesc(any[0]), isVideo: false } : null;
+        },
+        async () => {
+            const d = await getJson(SIPUTZX + '/d/pinterest?url=' + enc(url), 30000);
+            const r = d?.data;
+            if (!d?.status || !isHttp(r?.downloadUrl)) return null;
+            return { url: r.downloadUrl, isVideo: !!r.isVideo };
+        }
+    ]);
+}
+
+async function mediafire(url) {
+    return firstOk('MediaFire', [
+        async () => {
+            // Direct scrape: file page me download link hota hai.
+            const res = await fetch(url, { signal: AbortSignal.timeout(25000), headers: { 'User-Agent': UA }, redirect: 'follow' });
+            if (!res.ok) return null;
+            const html = await res.text();
+            const m = html.match(/href="(https:\/\/download[^"]*mediafire\.com\/[^"]+)"/i)
+                   || html.match(/"(https:\/\/download[^"]*mediafire\.com\/[^"]+)"/i);
+            if (!m) return null;
+            const nameM = html.match(/<div class="filename">([^<]+)<\/div>/i)
+                       || html.match(/property="og:title" content="([^"]+)"/i);
+            const sizeM = html.match(/\((\d+(?:\.\d+)?\s*(?:KB|MB|GB))\)/i);
+            const dl = m[1].replace(/&amp;/g, '&');
+            return { url: dl, fileName: (nameM ? nameM[1].trim() : decodeURIComponent(dl.split('/').pop().split('?')[0])) || 'file', fileSize: sizeM ? sizeM[1] : '' };
+        },
+        async () => {
+            const d = await getJson(SIPUTZX + '/d/mediafire?url=' + enc(url), 30000);
+            const r = d?.data;
+            if (!d?.status || !isHttp(r?.downloadUrl)) return null;
+            return { url: r.downloadUrl, fileName: r.fileName || 'file', fileSize: r.fileSize || '' };
+        }
+    ]);
+}
+
+async function soundcloud(url) {
+    // Search API ko track URL nahi, query chahiye — URL slug se query banao.
+    const slug = String(url).split('?')[0].replace(/\/+$/, '').split('/').filter(Boolean).slice(-2).join(' ').replace(/[-_]/g, ' ');
+    const s = await getJson(SIPUTZX + '/s/soundcloud?query=' + enc(slug), 30000);
+    const first = Array.isArray(s?.data) ? s.data[0] : null;
+    if (!s?.status || !first?.permalink_url) throw new Error('SoundCloud: track nahi mila');
+    try {
+        const d = await getJson(SIPUTZX + '/d/soundcloud?url=' + enc(first.permalink_url), 60000);
+        const r = d?.data;
+        if (d?.status && isHttp(r?.url)) return { url: r.url, title: r.title || first.title || 'track', artist: r.username || first.user?.username || '' };
+    } catch {}
+    const sv = await saavnLoose((first.title || slug) + ' ' + (first.user?.username || ''));
+    if (sv) return { url: sv.url, title: sv.title, artist: sv.artist || '' };
+    throw new Error('SoundCloud: download link nahi mila, thodi der baad try karo');
+}
+
+async function telegram(url) {
+    return firstOk('Telegram', [
+        async () => {
+            // Public post ka embed page (t.me/s/...) og:video / og:image deta hai.
+            const m = String(url).match(/t\.me\/(?:s\/)?([A-Za-z0-9_]+)\/(\d+)/);
+            if (!m) return null;
+            const res = await fetch('https://t.me/s/' + m[1] + '/' + m[2], { signal: AbortSignal.timeout(25000), headers: { 'User-Agent': UA } });
+            if (!res.ok) return null;
+            const html = await res.text();
+            const vid = html.match(/property="og:video" content="([^"]+)"/i);
+            if (vid) return { url: vid[1].replace(/&amp;/g, '&'), isVideo: true };
+            const img = html.match(/property="og:image" content="([^"]+)"/i);
+            if (img) return { url: img[1].replace(/&amp;/g, '&'), isVideo: false };
+            return null;
+        },
+        async () => {
+            const d = await getJson(SIPUTZX + '/d/telegram?url=' + enc(url), 30000);
+            const r = Array.isArray(d?.data) ? d.data[0] : null;
+            if (!d?.status || !isHttp(r?.url)) return null;
+            return { url: r.url, isVideo: /\.mp4($|\?)/i.test(r.url) || r.type === 'video' };
+        }
+    ]);
+}
+
+async function ncs(query) {
+    return firstOk('NCS', [
+        async () => {
+            const d = await getJson(SIPUTZX + '/d/ncs?query=' + enc(query), 30000);
+            const r = Array.isArray(d?.data) ? d.data[0] : null;
+            if (!d?.status || !isHttp(r?.audioUrl)) return null;
+            return { url: r.audioUrl, title: r.title || query, artist: r.artist || '' };
+        },
+        async () => {
+            const r = await saavnLoose(query);
+            if (!r) return null;
+            return { url: r.url, title: r.title, artist: r.artist || '' };
+        }
+    ]);
+}
+
+module.exports = { pinterest, mediafire, soundcloud, telegram, ncs, tiktok, facebook, instagram, twitter, ytVideo, spotify, saavnSong, aptoideSearch, ttsUrl, toMp3, wikimediaImage, firstOk };

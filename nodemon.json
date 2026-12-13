@@ -1,6 +1,16 @@
 {
-  "watch": ["."],
+  "watch": [
+    "."
+  ],
   "ext": "js",
-  "ignore": ["node_modules", "data", "session", "temp", "logs", "coverage", "bin"],
-  "exec": "node index.js"
+  "ignore": [
+    "node_modules",
+    "data",
+    "session",
+    "temp",
+    "logs",
+    "coverage",
+    "bin"
+  ],
+  "exec": "node bot/index.js"
 }

@@ -41,7 +41,7 @@ async function ghFetch(_0x47c0a1) {
   const _0x32e950 = new AbortController();
   const _0x189540 = setTimeout(() => _0x32e950.abort(), 12000);
   const _0x4e02b4 = {
-    "User-Agent": "Gaaju/1.0",
+    "User-Agent": "SHYAM-MD/1.3",
     Accept: "application/vnd.github.v3+json"
   };
   const _0x327e19 = process.env.GITHUB_PERSONAL_ACCESS_TOKEN;
@@ -68,7 +68,7 @@ async function apiFetch(_0x1d7e0e) {
     const _0x5efcc9 = await fetch(_0x1d7e0e, {
       signal: _0xb95a00.signal,
       headers: {
-        "User-Agent": "Gaaju/1.0"
+        "User-Agent": "SHYAM-MD/1.3"
       }
     });
     if (!_0x5efcc9.ok) {

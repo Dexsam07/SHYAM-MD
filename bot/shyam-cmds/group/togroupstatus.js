@@ -133,7 +133,13 @@ module.exports = {
           font: 2
         };
       }
-      await sendGroupStatus(_0x3f9a1c, _0x3576ee, _0x13e126);
+      if (typeof _0x3f9a1c.postGroupStatus === "function") {
+        const _res = await _0x3f9a1c.postGroupStatus(_0x3576ee, _0x13e126);
+        const _one = Array.isArray(_res) ? _res[0] : _res;
+        if (_one && _one.ok === false) throw new Error(_one.error || _one.reason || "Group status refused");
+      } else {
+        await sendGroupStatus(_0x3f9a1c, _0x3576ee, _0x13e126);
+      }
       return _0x3f9a1c.sendMessage(_0x3576ee, {
         text: "╔═|〔  GROUP STATUS 〕\n║\n║ ▸ *Type*   : " + _0x16e280 + "\n║ ▸ *Status* : ✅ Posted\n║\n" + _0x27da0a
       }, {

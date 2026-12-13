@@ -9,9 +9,18 @@ async function pollinationsAI(prompt, model = 'openai', timeoutMs = 30000) {
     try {
         const res = await fetch(`https://text.pollinations.ai/${encoded}?model=${model}`, {
             signal: controller.signal,
-            headers: { 'User-Agent': 'Gaaju/1.0', Accept: 'text/plain,*/*' }
+            headers: { 'User-Agent': 'SHYAM-MD/1.3', Accept: 'text/plain,*/*' }
         });
-        if (!res.ok) throw new Error(`AI HTTP ${res.status}`);
+        if (!res.ok) {
+            if (model !== 'openai') return pollinationsAI(prompt, 'openai', timeoutMs);
+            if ((res.status === 402 || res.status === 429) && !pollinationsAI._retried) {
+                pollinationsAI._retried = true;
+                await new Promise(r => setTimeout(r, 3000));
+                try { return await pollinationsAI(prompt, model, timeoutMs); }
+                finally { pollinationsAI._retried = false; }
+            }
+            throw new Error(`AI HTTP ${res.status}`);
+        }
         const text = await res.text();
         if (!text?.trim()) throw new Error('No response from AI');
         return text.trim();

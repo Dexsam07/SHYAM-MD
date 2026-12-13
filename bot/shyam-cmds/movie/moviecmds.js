@@ -34,7 +34,7 @@ async function omdbFetch(_0x4bc3a5, _0x203db6 = 12000) {
   const _0x33b9dc = await fetch("https://www.omdbapi.com/?" + _0x1f7e6f, {
     signal: AbortSignal.timeout(_0x203db6),
     headers: {
-      "User-Agent": "Gaaju/1.0"
+      "User-Agent": "SHYAM-MD/1.3"
     }
   });
   if (!_0x33b9dc.ok) {

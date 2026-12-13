@@ -110,7 +110,7 @@ module.exports = [{
       });
     }
     const _0x17f649 = getSender(_0x22fd47);
-    const _0x519a5f = _0x41e578.join(" ").toLowerCase().includes("ai");
+    const _0x519a5f = _0x41e578.some(_a => String(_a).toLowerCase() === "ai");
     const _0x4b0d86 = _0x22fd47.message?.extendedTextMessage?.contextInfo?.mentionedJid || [];
     const _0x57bdc9 = _0x519a5f ? AI_JID : _0x4b0d86[0] || null;
     if (!_0x519a5f && !_0x57bdc9) {
@@ -266,7 +266,7 @@ module.exports = [{
       return false;
     }
     const _0x368b86 = (_0x19c8a0.message?.conversation || _0x19c8a0.message?.extendedTextMessage?.text || "").trim();
-    const _0x3fdfec = parseInt(_0x368b86);
+    const _0x3fdfec = /^[1-9]$/.test(_0x368b86) ? parseInt(_0x368b86) : NaN;
     if (isNaN(_0x3fdfec) || _0x3fdfec < 1 || _0x3fdfec > 9) {
       return false;
     }
@@ -354,7 +354,12 @@ module.exports.push({
           conversation: _0x2f7e73
         }
       });
-      await _0x4a2b13.handleMove(_0xb3076f, _0x2d040d);
+      const _moved = await _0x4a2b13.handleMove(_0xb3076f, _0x2d040d);
+      if (!_moved) {
+        return _0xb3076f.sendMessage(_0x349641.key.remoteJid, {
+          text: "╔═|〔  TICTACTOE 〕\n║\n║ ▸ Move nahi hua — game chal raha hai? Apni turn par 1–9 bhejo.\n║ ▸ Naya game: *" + _0x2f177a + "xo*\n╚═╝"
+        }, { quoted: _0x349641 });
+      }
     }
   }
 });

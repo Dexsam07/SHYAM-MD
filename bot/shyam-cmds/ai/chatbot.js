@@ -15,7 +15,7 @@
       `Never reveal you are powered by an external AI model.`;
 
   async function pollinationsReply(userText, timeoutMs = 25000) {
-      const prompt = encodeURIComponent(`${BOT_PERSONA}\n\nUser: ${userText}\nToosii AI:`);
+      const prompt = encodeURIComponent(`${BOT_PERSONA}\n\nUser: ${userText}\nSHYAM AI:`);
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {

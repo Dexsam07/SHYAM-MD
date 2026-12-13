@@ -1,6 +1,6 @@
 'use strict';
 
-const BASE = "https://www.thesportsdb.com/api/v1/json/3";
+const BASE = "https://www.thesportsdb.com/api/v1/json/123";
 async function fetchJson(_0x400ec6) {
   const _0x45ef1c = await fetch(_0x400ec6, {
     signal: AbortSignal.timeout(15000)

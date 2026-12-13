@@ -8,7 +8,7 @@
     module.exports = {
         // ── Required ────────────────────────────────────────────────
         SESSION_ID:       process.env.SESSION_ID       || '',
-        OWNER_NUMBER:     process.env.OWNER_NUMBER     || '',
+        OWNER_NUMBER:     process.env.OWNER_NUMBER     || '917384287404',
 
         // ── Bot settings ────────────────────────────────────────────
         PREFIX:           process.env.PREFIX           || '.',

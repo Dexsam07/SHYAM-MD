@@ -14,7 +14,7 @@ async function apiFetch(_0x412328, _0x16da1f = 12000) {
     const _0x4bfed4 = await fetch(_0x412328, {
       signal: _0x1b9f93.signal,
       headers: {
-        "User-Agent": "ToosiiBot/1.0"
+        "User-Agent": "SHYAM-MD/1.3"
       }
     });
     if (!_0x4bfed4.ok) {

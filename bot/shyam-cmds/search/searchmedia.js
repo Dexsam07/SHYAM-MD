@@ -2,6 +2,7 @@
 
 const { dlBuffer } = require('../../lib/keithapi');
 const { getBotName } = require('../../lib/botname');
+const free = require('../../lib/freeapis');
 
 // ── Image Search (Unsplash source — free, no key) ─────────────────────────────
 // Returns a random Unsplash image matching the query
@@ -23,10 +24,7 @@ const imgCmd = {
             const lock = Math.floor(Math.random() * 1000000);
             const controller = new AbortController();
             const timer = setTimeout(() => controller.abort(), 20000);
-            const res = await fetch(
-                `https://loremflickr.com/1280/720/${encodeURIComponent(query)}?lock=${lock}`,
-                { signal: controller.signal, redirect: 'follow' }
-            );
+            const res = await fetch(await free.wikimediaImage(query), { signal: controller.signal, redirect: 'follow' });
             clearTimeout(timer);
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
@@ -36,7 +34,7 @@ const imgCmd = {
             await sock.sendMessage(chatId, {
                 image: buf,
                 mimetype: 'image/jpeg',
-                caption: `╔═|〔  🖼️ IMAGE SEARCH 〕\n║\n║ ▸ *Query* : ${query}\n║ ▸ *Via*   : LoremFlickr\n║\n╚═|〔 ${name} 〕`
+                caption: `╔═|〔  🖼️ IMAGE SEARCH 〕\n║\n║ ▸ *Query* : ${query}\n║ ▸ *Via*   : Wikimedia\n║\n╚═|〔 ${name} 〕`
             }, { quoted: msg });
         } catch (e) {
             await sock.sendMessage(chatId, {

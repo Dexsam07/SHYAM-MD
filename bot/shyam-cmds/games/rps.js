@@ -22,7 +22,7 @@ function pick(_0x1458af) {
 }
 module.exports = {
   name: "rps",
-  aliases: ["rockpaperscissors", "roshambo", "janken", "rpsls"],
+  aliases: ["rockpaperscissors", "roshambo", "janken"],
   description: "Play rock, paper, scissors vs the bot — .rps <rock/paper/scissors>",
   category: "games",
   async execute(_0x3fc1aa, _0x1753d9, _0x11e6a1, _0x42f2b8) {
@@ -30,7 +30,7 @@ module.exports = {
     const _0x51a0ad = getBotName();
     const _0x5065db = (_0x1753d9.key.participant || _0x1753d9.key.remoteJid).split("@")[0].split(":")[0];
     const _0x4e433c = (_0x11e6a1[0] || "").toLowerCase().trim();
-    const _0x3381a5 = CHOICES.find(_0xdf23f3 => _0xdf23f3.startsWith(_0x4e433c));
+    const _0x3381a5 = _0x4e433c ? CHOICES.find(_0xdf23f3 => _0xdf23f3.startsWith(_0x4e433c)) : null;
     if (!_0x3381a5) {
       return _0x3fc1aa.sendMessage(_0x32db62, {
         text: ["╔═|〔  ROCK PAPER SCISSORS ✂️ 〕", "║", "║ ▸ *Usage* : " + _0x42f2b8 + "rps <choice>", "║ ▸ 🪨 " + _0x42f2b8 + "rps rock", "║ ▸ 📄 " + _0x42f2b8 + "rps paper", "║ ▸ ✂️ " + _0x42f2b8 + "rps scissors", "║", "╚═|〔 " + _0x51a0ad + " 〕"].join("\n")

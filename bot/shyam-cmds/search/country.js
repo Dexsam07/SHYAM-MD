@@ -6,18 +6,21 @@ const CHANNEL_ID = "120363406449026172@newsletter";
 const CHANNEL_LINK = "https://whatsapp.com/channel/0029VbBgXTsKwqSKZKy38w2o";
 
 async function fetchCountry(query) {
-    const url = `https://restcountries.com/v3.1/name/${encodeURIComponent(query)}?fullText=false`;
-    const res = await fetch(url, {
-        signal: AbortSignal.timeout(12000),
-        headers: { 'User-Agent': 'Shyam/1.0' }
+    const res = await fetch('https://api.worldbank.org/v2/country?format=json&per_page=300', {
+        signal: AbortSignal.timeout(15000), headers: { 'User-Agent': 'SHYAM-MD/1.3' }
     });
-
-    if (res.status === 404) throw new Error(`Country not found: ${query}`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
+    if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
-    if (!data.length) throw new Error('No country found');
-    return data[0];
+    const list = (data && data[1]) || [];
+    const q = query.toLowerCase();
+    const c = list.find(x => x.name?.toLowerCase() === q) || list.find(x => x.name?.toLowerCase().includes(q)) || list.find(x => x.iso2Code?.toLowerCase() === q || x.id?.toLowerCase() === q);
+    if (!c) throw new Error('Country not found: ' + query);
+    return {
+        name: { common: c.name, official: c.name }, capital: c.capitalCity ? [c.capitalCity] : [],
+        region: c.region?.value, subregion: c.adminregion?.value, population: 0, area: 0, flag: '',
+        languages: {}, currencies: {}, tld: [], idd: {}, timezones: [],
+        _extra: [c.incomeLevel?.value, c.lendingType?.value].filter(Boolean).join(' · ')
+    };
 }
 
 function fmt(n) {

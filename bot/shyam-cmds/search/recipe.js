@@ -4,7 +4,7 @@ const { getBotName } = require('../../lib/botname');
 
 async function mealSearch(query) {
     const url = `https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(query)}`;
-    const res  = await fetch(url, { signal: AbortSignal.timeout(12000), headers: { 'User-Agent': 'ToosiiBot/1.0' } });
+    const res  = await fetch(url, { signal: AbortSignal.timeout(12000), headers: { 'User-Agent': 'SHYAM-MD/1.3' } });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     return data.meals || [];

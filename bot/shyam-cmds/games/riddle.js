@@ -112,12 +112,12 @@ module.exports = [{
     if (!_0x1397f4) {
       return;
     }
-    if (_0x1397f4.includes(_0x4d29a9.answer) || _0x4d29a9.answer.includes(_0x1397f4)) {
+    if (_0x1397f4.length >= 3 && (_0x1397f4 === _0x4d29a9.answer || _0x1397f4.includes(_0x4d29a9.answer) || (_0x1397f4.length >= Math.ceil(_0x4d29a9.answer.length / 2) && _0x4d29a9.answer.includes(_0x1397f4)))) {
       clearTimeout(_0x4d29a9.timer);
       pending.delete(_0x3fe3ce);
       const _0x440191 = (_0x539cca.key.participant || _0x539cca.key.remoteJid).split("@")[0].split(":")[0];
       await _0x4aaa94.sendMessage(_0x3fe3ce, {
-        text: "╔═|〔  RIDDLE 🧩 〕\n║\n║ ▸ ✅ Correct! @" + _0x440191 + " got it!\n║ ▸ *Answer* : " + _0x4d29a9.raw + "\n║\n╚═|〔 " + (_0x4d29a9.name || "TOOSII-XD") + " 〕",
+        text: "╔═|〔  RIDDLE 🧩 〕\n║\n║ ▸ ✅ Correct! @" + _0x440191 + " got it!\n║ ▸ *Answer* : " + _0x4d29a9.raw + "\n║\n╚═|〔 " + (_0x4d29a9.name || "SHYAM-MD") + " 〕",
         mentions: [_0x440191 + "@s.whatsapp.net"]
       }, {
         quoted: _0x539cca
@@ -125,3 +125,4 @@ module.exports = [{
     }
   }
 }];
+module.exports.hasActive = (chatId) => pending.has(chatId);

@@ -6,7 +6,7 @@ const cfg  = require("../../config");
 const { getBotName } = require("../../lib/botname");
 
 // ── version & platform ──
-let BOT_VERSION = 'v1.2.0';
+let BOT_VERSION = 'v1.3.0';
 try {
     const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '../../package.json'), 'utf8'));
     if (pkg.version) BOT_VERSION = `v${pkg.version}`;
